@@ -1,0 +1,11 @@
+{
+  "name": "Archive bucket to Google Drive",
+  "source": {
+    "provider": "s3",
+    "bucket": "acme-archive",
+    "region": "eu-west-1",
+    "username": "AKIA-ACCESS-KEY-ID",
+    "password": "secret-access-key"
+  },
+  "destination": { "provider": "googledrive", "username": "alice@example.com" }
+}

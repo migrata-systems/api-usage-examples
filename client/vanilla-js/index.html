@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start a migration: Migrata Systems API (vanilla JS)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Start a migration</h1>
+    <p class="note">This page talks to your server at <code>/api/migrations</code>. Your server holds the API key.</p>
+
+    <form id="create">
+      <label>Kind
+        <select name="kind">
+          <option value="mail">Mailbox</option>
+          <option value="files" selected>Files</option>
+          <option value="calendars">Calendar</option>
+          <option value="contacts">Contacts</option>
+        </select>
+      </label>
+      <label>Job name <input name="name" required value="Alice files"></label>
+      <fieldset>
+        <legend>Source</legend>
+        <label>Provider <input name="sourceProvider" required value="dropbox"></label>
+        <label>Account <input name="sourceUser" type="email" required value="alice@example.com"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Destination</legend>
+        <label>Provider <input name="destinationProvider" required value="onedrive"></label>
+        <label>Account <input name="destinationUser" type="email" required value="alice@contoso.com"></label>
+      </fieldset>
+      <button type="submit">Create migration</button>
+    </form>
+
+    <section id="job" hidden aria-live="polite">
+      <h2 id="job-title"></h2>
+      <p>Status: <strong id="job-status"></strong> <span id="job-progress"></span></p>
+      <p id="job-error" class="error" hidden></p>
+      <div id="auth"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

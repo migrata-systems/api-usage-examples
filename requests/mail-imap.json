@@ -1,0 +1,19 @@
+{
+  "name": "Alice: Gmail to Microsoft 365 (IMAP)",
+  "source": {
+    "server": "imap.gmail.com",
+    "port": 993,
+    "useSsl": true,
+    "username": "alice@example.com",
+    "password": "app-password-xxxx"
+  },
+  "destination": {
+    "server": "outlook.office365.com",
+    "port": 993,
+    "useSsl": true,
+    "username": "alice@contoso.com",
+    "password": "replace-me"
+  },
+  "folders": ["INBOX", "Sent", "Archive"],
+  "fromDate": "2023-01-01T00:00:00Z"
+}

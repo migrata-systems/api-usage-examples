@@ -1,0 +1,5 @@
+{
+  "name": "Alice contacts: Zoho to Google Workspace",
+  "source": { "provider": "Zoho", "username": "alice@example.com", "dataCenter": "eu" },
+  "destination": { "provider": "Google Workspace", "username": "alice@contoso.com" }
+}

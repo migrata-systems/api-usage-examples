@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+next-env.d.ts
+.env
+.env.local
+__pycache__/
+.venv/
+bin/
+obj/
+target/
+vendor/
+*.class
+out/
+Cargo.lock
+Gemfile.lock

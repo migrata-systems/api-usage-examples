@@ -1,0 +1,11 @@
+# Svelte 5 + Vite
+
+A form that creates a migration through your server, shows the OAuth consent links, and polls status with a `$effect` (Svelte 5 runes).
+
+```bash
+# start a server example on port 3000 first, e.g. ../../server/node-express
+npm install
+npm run dev        # http://localhost:5173, /api is proxied to http://127.0.0.1:3000
+```
+
+See the [client README](../README.md) for the flow and the routes.

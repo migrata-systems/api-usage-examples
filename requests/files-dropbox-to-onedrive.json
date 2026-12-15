@@ -1,0 +1,5 @@
+{
+  "name": "Alice files: Dropbox to OneDrive",
+  "source": { "provider": "dropbox", "username": "alice@example.com" },
+  "destination": { "provider": "onedrive", "username": "alice@contoso.com" }
+}
