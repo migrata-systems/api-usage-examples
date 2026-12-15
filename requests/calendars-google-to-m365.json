@@ -1,0 +1,5 @@
+{
+  "name": "Alice calendar: Google Workspace to Microsoft 365",
+  "source": { "provider": "Google Workspace", "username": "alice@example.com" },
+  "destination": { "provider": "Microsoft 365", "username": "alice@contoso.com" }
+}

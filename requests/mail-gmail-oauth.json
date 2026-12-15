@@ -1,0 +1,5 @@
+{
+  "name": "Alice: Gmail to Gmail (OAuth)",
+  "source": { "provider": "gmail", "username": "alice@example.com" },
+  "destination": { "provider": "gmail", "username": "alice@contoso.com" }
+}

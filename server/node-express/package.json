@@ -1,0 +1,16 @@
+{
+  "name": "migrata-api-example-node-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Migrata Systems API: Node.js client, quickstart and Express server (proxy + signed webhooks).",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "quickstart": "node quickstart.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}
