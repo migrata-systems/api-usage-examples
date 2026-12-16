@@ -16,7 +16,7 @@ pub fn kind_paths(kind: &str) -> Option<(&'static str, &'static str)> {
 
 /// Statuses after which a job will not change again.
 pub fn is_terminal(status: &str) -> bool {
-    matches!(status, "Completed" | "Failed" | "Cancelled")
+    matches!(status, "Completed" | "CompletedWithErrors" | "Failed" | "Cancelled")
 }
 
 #[derive(Debug)]

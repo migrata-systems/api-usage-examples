@@ -37,7 +37,7 @@ public sealed class MigrataClient
         ["contacts"] = new("/v1/contacts", "/v1/contacts/validate"),
     };
 
-    public static readonly ISet<string> Terminal = new HashSet<string> { "Completed", "Failed", "Cancelled" };
+    public static readonly ISet<string> Terminal = new HashSet<string> { "Completed", "CompletedWithErrors", "Failed", "Cancelled" };
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private readonly HttpClient _http;

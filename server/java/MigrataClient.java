@@ -23,7 +23,7 @@ final class MigrataClient {
             "contacts", new String[] {"/v1/contacts", "/v1/contacts/validate"});
 
     /** Statuses after which a job will not change again. */
-    static final Set<String> TERMINAL = Set.of("Completed", "Failed", "Cancelled");
+    static final Set<String> TERMINAL = Set.of("Completed", "CompletedWithErrors", "Failed", "Cancelled");
 
     record Response(int status, String body) {}
 

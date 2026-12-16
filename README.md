@@ -77,7 +77,7 @@ MIGRATA_API_BASE=http://127.0.0.1:8787 MIGRATA_API_KEY=test_key \
 |---|---|---|
 | `MIGRATA_API_KEY` | all servers | Your API key, from the Migrata Systems dashboard. Server-side only. |
 | `MIGRATA_API_BASE` | all servers | Defaults to `https://api.migrata.systems`. Use `https://test.api.migrata.systems` for test, or the mock. |
-| `MIGRATA_WEBHOOK_SECRET` | servers | The `clientWebhookApiKey` set on your API key. Signs webhooks. |
+| `MIGRATA_WEBHOOK_SECRET` | servers | Signing secret configured on your API key (via the API Keys panel or `PUT /v1/webhooks`). |
 | `PORT` | servers | Defaults to `3000`. |
 | `POLL_SECONDS` | quickstarts | Polling interval. Defaults to `10`. |
 
@@ -90,9 +90,11 @@ MIGRATA_API_BASE=http://127.0.0.1:8787 MIGRATA_API_KEY=test_key \
 | Create | `POST /v1` (mail), `POST /v1/files`, `POST /v1/calendars`, `POST /v1/contacts` |
 | Validate | `POST /v1/validate-credentials` (mail), `POST /v1/{files,calendars,contacts}/validate` |
 | Read | `GET /v1/{id}`, `GET /v1/bulk-migrations/{id}` |
-| Statuses | `awaiting_authorization`, `Scheduled`, `Running`, `Completed`, `Failed`, `Cancelled` |
+| OAuth apps | `GET/POST /v1/oauth-apps`, `GET/PUT/DELETE /v1/oauth-apps/{id}`, `sourceOauthAppId` / `destinationOauthAppId` |
+| Webhooks API | `GET/PUT/DELETE /v1/webhooks`, `POST /v1/webhooks/test`, `GET /v1/webhooks/deliveries` |
+| Statuses | `awaiting_authorization`, `Scheduled`, `Running`, `Completed`, `CompletedWithErrors`, `Failed`, `Cancelled` |
 | Rate limits | 60 requests/minute per key, 10/minute on validate routes. `429` when exceeded |
-| Webhooks | `migration.scheduled`, `.started`, `.progress`, `.completed`, `.failed`, `bulk.progress`, `bulk.completed` |
+| Webhooks | `webhook.test`, `migration.scheduled`, `.started`, `.progress`, `.completed`, `.failed`, `bulk.progress`, `bulk.completed` |
 
 The [full API reference](https://migrata.systems/api-reference) covers every field, the OAuth provider list, registering your own OAuth app, and webhook retries.
 

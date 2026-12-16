@@ -15,7 +15,7 @@ module Migrata
   }.freeze
 
   # Statuses after which a job will not change again.
-  TERMINAL = %w[Completed Failed Cancelled].freeze
+  TERMINAL = %w[Completed CompletedWithErrors Failed Cancelled].freeze
 
   class Error < StandardError
     attr_reader :status, :body

@@ -9,7 +9,7 @@ npm run dev        # http://localhost:5173, /api is proxied to http://127.0.0.1:
 ```
 
 - `src/api.js`: the two calls to your server.
-- `src/useMigration.js`: polling hook that stops at `Completed`, `Failed` or `Cancelled`.
+- `src/useMigration.js`: polling hook that stops at `Completed`, `CompletedWithErrors`, `Failed` or `Cancelled`.
 - `src/App.jsx`: form, status card and consent links.
 
 See the [client README](../README.md) for the flow and the routes.

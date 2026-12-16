@@ -1,5 +1,5 @@
 // Plain JavaScript client for the /api/migrations routes on your server.
-const TERMINAL = new Set(["Completed", "Failed", "Cancelled"]);
+const TERMINAL = new Set(["Completed", "CompletedWithErrors", "Failed", "Cancelled"]);
 const $ = (id) => document.getElementById(id);
 let timer = null;
 

@@ -13,7 +13,7 @@ export const KINDS = {
 };
 
 /** Statuses after which a job will not change again. */
-export const TERMINAL = new Set(["Completed", "Failed", "Cancelled"]);
+export const TERMINAL = new Set(["Completed", "CompletedWithErrors", "Failed", "Cancelled"]);
 
 export class MigrataError extends Error {
   constructor(status, body) {

@@ -34,7 +34,7 @@ jq -r 'select(.status == "awaiting_authorization")
     (.destinationAuthorizationUrl // empty | "Open to authorize the destination: \(.)")' <<<"$job"
 
 # 4. Poll (or use webhooks instead).
-while [[ "$status" != Completed && "$status" != Failed && "$status" != Cancelled ]]; do
+while [[ "$status" != Completed && "$status" != CompletedWithErrors && "$status" != Failed && "$status" != Cancelled ]]; do
   sleep "${POLL_SECONDS:-10}"
   job=$(api GET "/v1/$id")
   status=$(jq -r .status <<<"$job")

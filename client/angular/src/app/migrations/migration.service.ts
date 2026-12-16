@@ -37,7 +37,7 @@ export interface Migration {
   error?: string | null;
 }
 
-export const TERMINAL = new Set(['Completed', 'Failed', 'Cancelled']);
+export const TERMINAL = new Set(['Completed', 'CompletedWithErrors', 'Failed', 'Cancelled']);
 
 /** Calls YOUR server, never api.migrata.systems: the API key must not reach the browser. */
 @Injectable({ providedIn: 'root' })

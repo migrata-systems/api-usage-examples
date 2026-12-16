@@ -13,7 +13,7 @@ type Migration = {
   error?: string | null;
 };
 
-const TERMINAL = new Set(["Completed", "Failed", "Cancelled"]);
+const TERMINAL = new Set(["Completed", "CompletedWithErrors", "Failed", "Cancelled"]);
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...init });

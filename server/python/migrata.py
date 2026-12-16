@@ -21,7 +21,7 @@ KINDS = {
 }
 
 #: Statuses after which a job will not change again.
-TERMINAL = {"Completed", "Failed", "Cancelled"}
+TERMINAL = {"Completed", "CompletedWithErrors", "Failed", "Cancelled"}
 
 
 class MigrataError(Exception):

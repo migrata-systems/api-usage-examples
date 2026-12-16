@@ -22,7 +22,7 @@ final class Migrata
     ];
 
     /** Statuses after which a job will not change again. */
-    public const TERMINAL = ['Completed', 'Failed', 'Cancelled'];
+    public const TERMINAL = ['Completed', 'CompletedWithErrors', 'Failed', 'Cancelled'];
 
     private string $base;
     private string $key;

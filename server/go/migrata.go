@@ -25,7 +25,7 @@ var Kinds = map[string]Kind{
 }
 
 // Terminal statuses: the job will not change again.
-var Terminal = map[string]bool{"Completed": true, "Failed": true, "Cancelled": true}
+var Terminal = map[string]bool{"Completed": true, "CompletedWithErrors": true, "Failed": true, "Cancelled": true}
 
 // Migration is the status object returned by create and GET /v1/{id}.
 type Migration struct {

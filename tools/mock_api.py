@@ -39,7 +39,7 @@ WEBHOOK_SECRET = os.environ.get("MOCK_WEBHOOK_SECRET", "")
 OAUTH_PROVIDERS = {
     "mail": {"gmail", "outlook"},
     "files": {"googledrive", "onedrive", "sharepoint", "dropbox", "box", "zoho", "pcloud"},
-    "calendar": {"google workspace", "microsoft 365"},
+    "calendar": {"google workspace", "microsoft 365", "zoho"},
     "contacts": {"google workspace", "microsoft 365", "zoho"},
 }
 PASSWORD_PROVIDERS = {
@@ -50,6 +50,9 @@ PASSWORD_PROVIDERS = {
 KIND_BY_PATH = {"files": "files", "calendars": "calendar", "contacts": "contacts"}
 
 jobs: dict[str, dict] = {}
+oauth_apps: dict[int, dict] = {}
+next_app_id = 1
+webhook_config: dict = {"url": WEBHOOK_URL or None, "secretSet": bool(WEBHOOK_SECRET), "enabled": bool(WEBHOOK_URL)}
 lock = threading.Lock()
 
 
@@ -192,6 +195,19 @@ class Handler(BaseHTTPRequestHandler):
 
         if not self.authorized():
             return
+        if path == "/v1/webhooks":
+            with lock:
+                return self.send_json(200, dict(webhook_config))
+        if path == "/v1/webhooks/deliveries":
+            return self.send_json(200, [])
+        if path == "/v1/oauth-apps":
+            with lock:
+                return self.send_json(200, list(oauth_apps.values()))
+        m = re.fullmatch(r"/v1/oauth-apps/(\d+)", path)
+        if m:
+            with lock:
+                app = oauth_apps.get(int(m.group(1)))
+                return self.send_json(200, app) if app else self.send_json(404, error("not_found", "OAuth app not found."))
         m = re.fullmatch(r"/v1/bulk-migrations/([\w-]+)", path)
         if m:
             return self.send_json(404, error("not_found", "Bulk migration not found."))
@@ -213,6 +229,34 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(body, dict):
             return self.send_json(400, error("invalid_body", "Request body is required."))
 
+        if path == "/v1/webhooks/test":
+            with lock:
+                target = webhook_config.get("url") or WEBHOOK_URL
+            if not target:
+                return self.send_json(400, error("invalid_webhook", "No webhook URL configured."))
+            send_webhook("webhook.test", {"id": "test", "status": "ok"})
+            return self.send_json(200, {"delivered": True, "statusCode": 200})
+        if path == "/v1/oauth-apps":
+            global next_app_id
+            provider = str(body.get("provider") or "").strip().lower()
+            mode = str(body.get("mode") or "hosted").strip().lower()
+            client_id = str(body.get("clientId") or "").strip()
+            if not provider or not client_id:
+                return self.send_json(400, error("validation_failed", "provider and clientId are required."))
+            if mode in ("hosted", "token") and not str(body.get("clientSecret") or "").strip():
+                return self.send_json(400, error("validation_failed", "Client secret is required."))
+            if mode == "application" and (provider != "microsoft" or str(body.get("tenantId") or "").strip().lower() in ("", "common")):
+                return self.send_json(400, error("validation_failed", "Application mode requires Microsoft and a specific tenantId."))
+            with lock:
+                app_id = next_app_id
+                next_app_id += 1
+                status = "active" if mode == "application" else "pending_consent"
+                oauth_apps[app_id] = {
+                    "id": app_id, "provider": provider, "clientId": client_id,
+                    "tenantId": body.get("tenantId"), "dataCenter": body.get("dataCenter"),
+                    "hostname": body.get("hostname"), "mode": mode, "status": status,
+                }
+            return self.send_json(201, {"id": app_id, "status": status})
         if path == "/v1/validate-credentials":
             return self.validate("mail", body)
         m = re.fullmatch(r"/v1/(files|calendars|contacts)/validate", path)
@@ -223,6 +267,48 @@ class Handler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/v1/(files|calendars|contacts)", path)
         if m:
             return self.create(KIND_BY_PATH[m.group(1)], body)
+        self.send_json(404, error("not_found", "Route not found."))
+
+    def do_PUT(self) -> None:  # noqa: N802
+        if not self.authorized():
+            return
+        path = urlparse(self.path).path.rstrip("/")
+        body = self.read_json()
+        if not isinstance(body, dict):
+            return self.send_json(400, error("invalid_body", "Request body is required."))
+        if path == "/v1/webhooks":
+            with lock:
+                url = str(body.get("url") or "").strip() or None
+                webhook_config["url"] = url
+                if body.get("secret"):
+                    webhook_config["secretSet"] = True
+                webhook_config["enabled"] = bool(url)
+                return self.send_json(200, dict(webhook_config))
+        m = re.fullmatch(r"/v1/oauth-apps/(\d+)", path)
+        if m:
+            with lock:
+                app = oauth_apps.get(int(m.group(1)))
+                if not app:
+                    return self.send_json(404, error("not_found", "OAuth app not found."))
+                for k in ("tenantId", "dataCenter", "hostname"):
+                    if body.get(k):
+                        app[k] = body[k]
+                return self.send_json(200, dict(app))
+        self.send_json(404, error("not_found", "Route not found."))
+
+    def do_DELETE(self) -> None:  # noqa: N802
+        if not self.authorized():
+            return
+        path = urlparse(self.path).path.rstrip("/")
+        if path == "/v1/webhooks":
+            with lock:
+                webhook_config.update(url=None, secretSet=False, enabled=False)
+            return self.send_json(204, None)
+        m = re.fullmatch(r"/v1/oauth-apps/(\d+)", path)
+        if m:
+            with lock:
+                removed = oauth_apps.pop(int(m.group(1)), None)
+            return self.send_json(204, None) if removed else self.send_json(404, error("not_found", "OAuth app not found."))
         self.send_json(404, error("not_found", "Route not found."))
 
     def validate(self, kind: str, body: dict) -> None:
